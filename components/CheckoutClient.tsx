@@ -609,8 +609,7 @@ export default function CheckoutClient() {
               <div className="flex justify-between py-2">
                 <dt className="text-gray-600">{isPickup ? "Delivery" : "Shipping"}</dt>
                 <dd className="font-medium text-gray-900">
-                  {isPickup ? "No delivery fees" : SHIPPING_FEE === 0 ? "Included" : formatMoney(SHIPPING_FEE, currency)}
-                </dd>
+                {isPickup ? "Pickup (No shipping)" : formatMoney(SHIPPING_FEE, currency)}                </dd>
               </div>
               <div className="flex justify-between py-2.5 font-bold text-gray-900 text-base">
                 <dt>Total</dt>
