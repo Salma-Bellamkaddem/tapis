@@ -111,7 +111,6 @@ const TRUST_ITEMS = [
   { icon: "🧶", title: "100% natural wool", text: "Hand-knotted, natural dyes" },
   { icon: "🤝", title: "Fair pay for artisans", text: "Direct from the cooperative" },
   { icon: "📐", title: "Custom sizes", text: "Your size, colors and symbols" },
-  { icon: "🌍", title: "Worldwide shipping", text: "Secure delivery to your door" },
 ];
 
 const ORDER_STEPS = [

@@ -39,7 +39,7 @@ export const rugsData: Rug[] = [
     name: "Akhenif Berber Carpet",
     sku: "AKH-001",
     price: "$350",
-    isAvailable: true,
+    isAvailable: false,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/f_auto,q_auto/v1789595596/akhenif-p1.png",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/f_auto,q_auto/v1789595859/akhenif-p2.png",
@@ -434,7 +434,7 @@ export const rugsData: Rug[] = [
     name: "Akhenif Berber",
     sku: "TAB-004",
     price: "$170",
-    isAvailable: true,
+    isAvailable: false,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793643254/photo_2026-11-02_18-12-08.jpg",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793643254/photo_2026-11-02_18-12-10.jpg",
@@ -528,7 +528,7 @@ export const rugsData: Rug[] = [
     name: "Akhenif Berber",
     sku: "TAB-001",
     price: "$400",
-    isAvailable: true,
+    isAvailable: false ,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/f_auto,q_auto/v1789648947/tableau-p1-1.png",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/f_auto,q_auto/v1789648966/tableau-p1-2.jpg",
@@ -584,7 +584,7 @@ export const rugsData: Rug[] = [
     name: "Mouzaïk Berber",
     sku: "MOU-001",
     price: "$350",
-    isAvailable: true,
+    isAvailable: false,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/f_auto,q_auto/v1789604336/10-1.jpg",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/f_auto,q_auto/v1789604331/10-2.jpg",
@@ -802,7 +802,7 @@ export const rugsData: Rug[] = [
     name: "Moroccan Berber Runner Rug Ouaouzguite",
     sku: "RUN-002",
     price: "$150",
-    isAvailable: true,
+    isAvailable: false,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793721493/Gemini_Generated_Image_sxat39sxat39sxat.jpg",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793721563/Gemini_Generated_Image_d8uan5d8uan5d8ua.jpg",
@@ -852,7 +852,7 @@ export const rugsData: Rug[] = [
     name: "Moroccan Berber Runner Rug Glaoui",
     sku: "RUN-005",
     price: "$110",
-    isAvailable: true,
+    isAvailable: false ,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793724622/Gemini_Generated_Image_dnz3kudnz3kudnz3.jpg",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793724884/Gemini_Generated_Image_bjt5rybjt5rybjt5.jpg",
@@ -1159,11 +1159,11 @@ export const rugsData: Rug[] = [
     isAvailable: true,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1792172183/1.png",
-      "https://res.cloudinary.com/ln4u8wnx/image/upload/v1792172193/photo_2026-10-16_17-06-53.jpg",
+    
     ],
     category: "akhenif",
     sizes: [
-      { size: "205 × 106 cm", price: "$400" }
+      { size: "102 × 68 cm", price: "$60" }
     ],
     description: "Handwoven by skilled Amazigh women in Taznakht, Morocco."
   },
@@ -1188,7 +1188,7 @@ export const rugsData: Rug[] = [
     name: "Royal Glaoui Masterpiece Carpet",
     sku: "GLA-ROYAL-618",
     price: "$275",
-    isAvailable: true,
+    isAvailable: false ,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793641212/Gemini_Generated_Image_3rbfxh3rbfxh3rbf.jpg",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793640779/photo_2026-11-02_17-16-17.jpg",
@@ -1220,7 +1220,7 @@ export const rugsData: Rug[] = [
     name: "Ouaouzguite Berber Carpet",
     sku: "OUA-005",
     price: "$75",
-    isAvailable: true,
+    isAvailable: false ,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/f_auto,q_auto/v1789599840/5-1.png",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/f_auto,q_auto/v1789599869/5-2.jpg",
