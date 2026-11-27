@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { SHIPPING_RATE_PER_KG_USD } from "@/app/lib/pricing";
 import ExperienceSection from "../components/ExperienceSection";
 // import Features from "../components/Features"; // retiré : doublon avec la barre de confiance (supprime le fichier s'il ne sert plus)
 import ShopByStyle from "../components/ShopByStyle";
@@ -71,12 +72,24 @@ function getFaq(onSale: boolean) {
       a: "Yes. We weave custom rugs in the dimensions, color palette and symbols of your choice. Request one on our custom order page or via WhatsApp.",
     },
     {
-      q: "Do you ship worldwide?",
-      a: "Yes. We ship securely to Europe, the USA, Africa and other destinations. Contact us on WhatsApp for a shipping quote to your country.",
+      q: "How do I order a rug?",
+      a: "Choose a rug and complete the checkout on our website. Our team then contacts you on WhatsApp to confirm the shipping cost, which is calculated according to the weight of your rug and your country. You then pay by bank transfer and send us the receipt. Once the payment is confirmed, we ship your rug.",
     },
     {
       q: "How do I order a rug?",
       a: "Choose a rug and complete the checkout on our website. Our team then contacts you on WhatsApp to validate your order, and you pay by bank transfer and send us the receipt. Once the payment is confirmed, we ship your rug.",
+    },
+    {
+      q: "How much does shipping cost?",
+      a: `For international orders, shipping costs $${SHIPPING_RATE_PER_KG_USD} per kg, calculated according to the weight of your rug. It is not added to the price on the website: we confirm the exact amount with you on WhatsApp before you pay. For Morocco, we confirm the delivery cost on WhatsApp as well.`,
+    },
+    {
+      q: "Do you ship worldwide?",
+      a: `Yes. We ship securely to Europe, the USA, Africa and other destinations. Shipping abroad is $${SHIPPING_RATE_PER_KG_USD} per kg, and we confirm the total with you on WhatsApp before you make the payment.`,
+    },
+    {
+      q: "How do I order a rug?",
+      a: "Choose a rug and complete the checkout on our website. Our team then contacts you on WhatsApp to confirm the shipping cost, calculated according to the weight of your rug. You then pay by bank transfer and send us the receipt. Once the payment is confirmed, we ship your rug.",
     },
   ];
 
@@ -94,6 +107,7 @@ function absolute(url: string) {
 }
 
 const TRUST_ITEMS = [
+  { icon: "🌍", title: "Worldwide shipping", text: `$${SHIPPING_RATE_PER_KG_USD} per kg, confirmed on WhatsApp` },
   { icon: "🧶", title: "100% natural wool", text: "Hand-knotted, natural dyes" },
   { icon: "🤝", title: "Fair pay for artisans", text: "Direct from the cooperative" },
   { icon: "📐", title: "Custom sizes", text: "Your size, colors and symbols" },
@@ -102,9 +116,12 @@ const TRUST_ITEMS = [
 
 const ORDER_STEPS = [
   { title: "Choose your rug", text: "Browse our collections or request a custom design." },
-  { title: "Place your order", text: "Fill in your details on our website. Your rug is reserved for 48 hours." },
-  { title: "Pay and confirm on WhatsApp", text: "Make the bank transfer, then send us the receipt on WhatsApp." },
-  { title: "Receive your rug", text: "Once payment is confirmed, we ship it carefully from Morocco to your home." },
+  { title: "Place your order", text: "Fill in your details on our website. Your rug is reserved while we confirm everything with you." },
+  {
+    title: "Confirm shipping on WhatsApp",
+    text: `Shipping abroad is $${SHIPPING_RATE_PER_KG_USD} per kg, based on the weight of your rug. We confirm the exact cost with you on WhatsApp.`,
+  },
+  { title: "Pay and receive your rug", text: "Make the bank transfer and send us the receipt. Once payment is confirmed, we ship your rug carefully from Morocco." },
 ];
 
 export default function Home() {
@@ -376,7 +393,7 @@ export default function Home() {
   Ordering Is Simple
 </h2>
 <p className="text-center text-gray-600 text-sm md:text-base mb-10">
-  Order online, pay by bank transfer, and send us your receipt on WhatsApp.
+  Order online, confirm the shipping cost on WhatsApp, then pay by bank transfer.
 </p>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {ORDER_STEPS.map((step, i) => (
@@ -400,18 +417,20 @@ export default function Home() {
       <ExperienceSection />
 
       {/* Texte de présentation (SEO), juste avant la FAQ */}
-      <section className="bg-[#FFF8EF] px-4 md:px-8 py-10 border-t border-[#A44E36]/10">
-        <p className="max-w-4xl mx-auto text-center text-sm md:text-base text-gray-700 leading-relaxed">
-          <strong>Cooperative Berber Rugs</strong> sells authentic handmade Moroccan Berber rugs, hand-knotted from 100%
-          wool with natural dyes by Amazigh women artisans in the Siroua Mountains near Taznakht, Morocco. Each rug is
-          unique, custom sizes are available, and we ship worldwide.{" "}
-          {onSale && (
-            <>
-              During <strong>{SALE.name} 2026</strong>, every rug is <strong>{SALE.percent}% off</strong> until November 30.
-            </>
-          )}
-        </p>
-      </section>
+    {/* Texte de présentation (SEO), juste avant la FAQ */}
+<section className="bg-[#FFF8EF] px-4 md:px-8 py-10 border-t border-[#A44E36]/10">
+  <p className="max-w-4xl mx-auto text-center text-sm md:text-base text-gray-700 leading-relaxed">
+    <strong>Cooperative Berber Rugs</strong> sells authentic handmade Moroccan Berber rugs, hand-knotted from 100%
+    wool with natural dyes by Amazigh women artisans in the Siroua Mountains near Taznakht, Morocco. Each rug is
+    unique, custom sizes are available, and we ship worldwide at ${SHIPPING_RATE_PER_KG_USD} per kg, confirmed with
+    you on WhatsApp before payment.{" "}
+    {onSale && (
+      <>
+        During <strong>{SALE.name} 2026</strong>, every rug is <strong>{SALE.percent}% off</strong> until November 30.
+      </>
+    )}
+  </p>
+</section>
 
       {/* 9. FAQ visible (doit correspondre au JSON-LD FAQPage) */}
       <section className="bg-[#FAF0E4] py-16 md:py-20 px-4 md:px-8 border-t border-[#A44E36]/10">

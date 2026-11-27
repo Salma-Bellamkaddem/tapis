@@ -1,9 +1,10 @@
 // ======================= RÉGLAGES DE LA BOUTIQUE =======================
 // Modifiez ici : tout le checkout, les emails et l'admin suivent.
 
-export const SHIPPING_FEE = 0; // 0 = livraison incluse (même devise que le tapis)
+// La livraison n'est JAMAIS ajoutée au total : son prix est confirmé avec le client sur WhatsApp.
+export const SHIPPING_FEE = 0;
 export const PAYMENT_DEADLINE_HOURS = 72; // délai pour envoyer le virement
-
+export const SHIPPING_RATE_PER_KG_USD = 17; // livraison à l'étranger : 17 $ par kg
 // Modes de paiement
 export type PaymentMethod = "bank_full" | "bank_deposit" | "pickup";
 export const PAYMENT_METHODS: PaymentMethod[] = ["bank_full", "bank_deposit", "pickup"];
@@ -14,10 +15,11 @@ export const PICKUP_LOCATION = "our shop in Taznakht, Morocco"; // ← À MODIFI
 
 // ======================================================================
 
-export const isMorocco = (country: string) => /^(morocco|maroc|المغرب|ma)$/i.test(country.trim());
+export const isMorocco = (country: string) =>
+  /^(morocco|maroc|المغرب|ma|marruecos)$/i.test(country.trim());
 
-// Retrait en magasin : pas de frais de livraison
-export const shippingFor = (method: PaymentMethod) => (method === "pickup" ? 0 : SHIPPING_FEE);
+// Le total du checkout n'inclut pas la livraison (confirmée sur WhatsApp)
+export const shippingFor = (_method: PaymentMethod) => 0;
 
 // Ce que le client doit payer maintenant par virement, et ce qui reste à payer plus tard
 export function splitPayment(total: number, method: PaymentMethod): { dueNow: number; balance: number } {

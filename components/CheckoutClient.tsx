@@ -9,15 +9,16 @@ import {
   formatMoney,
   shippingFor,
   splitPayment,
+  isMorocco,
   DEPOSIT_PERCENT,
   PICKUP_LOCATION,
-  SHIPPING_FEE,
   type PaymentMethod,
 } from "@/app/lib/pricing";
 import { useCart } from "@/components/CartContext";
 import { trackEvent } from "@/app/lib/fbq";
 
 const WHATSAPP_NUMBER = "212767149114";
+const DELIVERY_DAYS_ESTIMATE = 14; // délai estimé pour Google Avis Clients
 
 type Success = {
   orderNumber: string;
@@ -60,12 +61,37 @@ const METHOD_OPTIONS: { key: PaymentMethod; title: string; desc: string; badge?:
 const TRUST_POINTS = [
   { icon: "🔒", text: "No card needed. You pay by bank transfer." },
   { icon: "🧶", text: "Handmade, one of a kind rugs from the cooperative." },
-  { icon: "💬", text: "A real person confirms your order on WhatsApp." },
+  { icon: "💬", text: "A real person confirms your order and shipping on WhatsApp." },
 ];
 
-function isMorocco(country: string) {
-  const c = country.trim().toLowerCase();
-  return ["morocco", "maroc", "المغرب", "ma", "marruecos"].includes(c);
+// Codes pays pour Google Avis Clients (ajoutez vos pays principaux)
+const COUNTRY_CODES: Record<string, string> = {
+  france: "FR",
+  "united states": "US",
+  usa: "US",
+  "united kingdom": "GB",
+  uk: "GB",
+  spain: "ES",
+  españa: "ES",
+  germany: "DE",
+  italy: "IT",
+  belgium: "BE",
+  netherlands: "NL",
+  canada: "CA",
+  switzerland: "CH",
+  "united arab emirates": "AE",
+  "saudi arabia": "SA",
+};
+
+function countryCode(country: string) {
+  if (isMorocco(country)) return "MA";
+  return COUNTRY_CODES[country.trim().toLowerCase()] || "MA";
+}
+
+function estimatedDeliveryDate() {
+  const d = new Date();
+  d.setDate(d.getDate() + DELIVERY_DAYS_ESTIMATE);
+  return d.toISOString().slice(0, 10);
 }
 
 function waLink(message: string) {
@@ -112,6 +138,8 @@ export default function CheckoutClient() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState<Success | null>(null);
+  const [customerEmail, setCustomerEmail] = useState("");
+  const [customerCountry, setCustomerCountry] = useState("");
 
   const checkoutFired = useRef(false);
   useEffect(() => {
@@ -141,6 +169,7 @@ export default function CheckoutClient() {
     currency = parsed.currency;
   });
 
+  // La livraison n'est pas incluse : elle est confirmée sur WhatsApp
   const shipping = cart.length > 0 ? shippingFor(method) : 0;
   const total = subtotal + shipping;
   const { dueNow, balance } = splitPayment(total, method);
@@ -172,6 +201,8 @@ export default function CheckoutClient() {
       if (!res.ok) {
         setError(json.error || "Something went wrong. Please try again.");
       } else {
+        setCustomerEmail(String(formData.email || ""));
+        setCustomerCountry(String(formData.country || ""));
         setSuccess(json);
 
         trackEvent(
@@ -233,23 +264,21 @@ export default function CheckoutClient() {
           { label: "IBAN", value: bank.iban, copy: bank.iban.replace(/\s/g, "") },
           { label: "SWIFT / BIC", value: bank.swift, copy: bank.swift },
           {
-            label: isDeposit ? "Deposit to transfer now" : "Amount to transfer",
+            label: isDeposit ? "Deposit (rugs only)" : "Rugs total (excl. shipping)",
             value: formatMoney(success.dueNow, success.currency),
             copy: success.dueNow.toFixed(2),
           },
           ...(isDeposit
-            ? [{ label: "Balance to pay on delivery", value: formatMoney(success.balance, success.currency) }]
+            ? [{ label: "Balance (rugs only)", value: formatMoney(success.balance, success.currency) }]
             : []),
+          { label: "Shipping", value: "Confirmed on WhatsApp" },
           { label: "Payment reference", value: success.orderNumber, copy: success.orderNumber },
         ]
       : [];
 
     const whatsappMessage = isPickupOrder
       ? `Hello! I placed order ${success.orderNumber} for pick-up at the shop. I would like to confirm my pick-up date.`
-      : `Hello! I placed order ${success.orderNumber}. I made the bank transfer of ${formatMoney(
-          success.dueNow,
-          success.currency
-        )} and I am sending my receipt.`;
+      : `Hello! I placed order ${success.orderNumber}. Could you please confirm the shipping cost to my country? I will then make the bank transfer and send my receipt.`;
 
     const nextSteps = isPickupOrder
       ? [
@@ -257,8 +286,9 @@ export default function CheckoutClient() {
           `You collect your rug at ${success.pickupLocation} and pay ${formatMoney(success.total, success.currency)}.`,
         ]
       : [
-          "Make the bank transfer with the details above. Use your order number as the payment reference.",
-          "Send us the transfer receipt on WhatsApp (one tap with the green button).",
+          "We confirm the shipping cost with you on WhatsApp (tap the green button below).",
+          "Make the bank transfer with the details above, including the shipping cost we confirmed. Use your order number as the payment reference.",
+          "Send us the transfer receipt on WhatsApp.",
           isDeposit
             ? "We confirm your order and prepare your rug. You pay the balance on delivery."
             : "We confirm your payment, pack your rug carefully and ship it.",
@@ -279,10 +309,10 @@ export default function CheckoutClient() {
                 window.gapi.load('surveyoptin', function() {
                   window.gapi.surveyoptin.render({
                     "merchant_id": 5902648196,
-                    "order_id": "${success.orderNumber}",
-                    "email": "client@rugsberber.com",
-                    "delivery_country": "MA",
-                    "estimated_delivery_date": "2026-11-20"
+                    "order_id": ${JSON.stringify(success.orderNumber)},
+                    "email": ${JSON.stringify(customerEmail)},
+                    "delivery_country": ${JSON.stringify(countryCode(customerCountry))},
+                    "estimated_delivery_date": ${JSON.stringify(estimatedDeliveryDate())}
                   });
                 });
               };
@@ -303,9 +333,9 @@ export default function CheckoutClient() {
             </p>
           ) : (
             <p className="text-sm text-gray-700 mb-6 leading-relaxed">
-              Your rugs are reserved for <strong>{success.deadlineHours} hours</strong>. Make the bank transfer with the
-              details below, then send us the receipt on WhatsApp to confirm your order. We also emailed you these
-              instructions.
+              Your rugs are reserved for <strong>{success.deadlineHours} hours</strong>. The shipping cost is not included
+              yet: we confirm it with you on WhatsApp first. Then make the bank transfer with the details below and send
+              us the receipt. We also emailed you these instructions.
             </p>
           )}
 
@@ -338,8 +368,9 @@ export default function CheckoutClient() {
                 ))}
               </dl>
               <p className="text-xs text-gray-500 mb-6">
-                Please write <strong>{success.orderNumber}</strong> as the transfer reference so we can match your payment
-                quickly.
+                The amount above does not include shipping. Please wait for our WhatsApp confirmation of the shipping
+                cost before you transfer, so you make one single payment. Write <strong>{success.orderNumber}</strong> as
+                the transfer reference so we can match your payment quickly.
               </p>
             </>
           ) : (
@@ -369,7 +400,7 @@ export default function CheckoutClient() {
             className="flex items-center justify-center gap-2 bg-[#25D366] text-white py-4 mb-3 text-xs font-bold tracking-widest uppercase rounded-full hover:opacity-90 transition-opacity"
           >
             <WhatsAppIcon />
-            {isPickupOrder ? "Confirm my pick-up on WhatsApp" : "Send my transfer receipt on WhatsApp"}
+            {isPickupOrder ? "Confirm my pick-up on WhatsApp" : "Confirm my shipping on WhatsApp"}
           </a>
 
           <Link
@@ -393,7 +424,7 @@ export default function CheckoutClient() {
       </div>
 
       <ol className="max-w-5xl mx-auto mb-8 grid grid-cols-3 gap-2 text-center text-[11px] sm:text-xs" aria-label="Order steps">
-        {["Your details", "Bank transfer", "Confirm on WhatsApp"].map((label, i) => (
+        {["Your details", "Shipping on WhatsApp", "Bank transfer"].map((label, i) => (
           <li key={label} className="flex flex-col items-center gap-1.5">
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
@@ -560,6 +591,12 @@ export default function CheckoutClient() {
             {loading ? "Placing order…" : `Place order · ${formatMoney(total, currency)}`}
           </button>
 
+          {!isPickup && (
+            <p className="text-center text-[11px] text-gray-500 leading-snug">
+              Shipping is not included. We confirm it with you on WhatsApp before you pay.
+            </p>
+          )}
+
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
             {TRUST_POINTS.map((p) => (
               <li
@@ -606,16 +643,37 @@ export default function CheckoutClient() {
                 <dt className="text-gray-600">Subtotal</dt>
                 <dd className="font-medium text-gray-900">{formatMoney(subtotal, currency)}</dd>
               </div>
-              <div className="flex justify-between py-2">
+              <div className="flex justify-between gap-4 py-2">
                 <dt className="text-gray-600">{isPickup ? "Delivery" : "Shipping"}</dt>
-                <dd className="font-medium text-gray-900">
-                {isPickup ? "Pickup (No shipping)" : formatMoney(SHIPPING_FEE, currency)}                </dd>
+                <dd className="font-medium text-gray-900 text-right">
+                  {isPickup ? "Pickup (No shipping)" : "Confirmed on WhatsApp"}
+                </dd>
               </div>
               <div className="flex justify-between py-2.5 font-bold text-gray-900 text-base">
-                <dt>Total</dt>
+                <dt>{isPickup ? "Total" : "Total (excl. shipping)"}</dt>
                 <dd className="text-[#A44E36]">{formatMoney(total, currency)}</dd>
               </div>
             </dl>
+
+            {!isPickup && (
+              <p className="mt-2 text-[11px] text-gray-500 leading-snug">
+                The shipping cost depends on the weight of your rug and your country. We confirm it with you on WhatsApp
+                before you pay.
+              </p>
+            )}
+
+            {method === "bank_deposit" && (
+              <div className="mt-3 rounded-lg bg-[#FAF0E4] border border-[#A44E36]/15 p-3 text-xs text-gray-700 space-y-1">
+                <div className="flex justify-between">
+                  <span>Deposit to transfer now</span>
+                  <span className="font-semibold">{formatMoney(dueNow, currency)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Balance on delivery</span>
+                  <span className="font-semibold">{formatMoney(balance, currency)}</span>
+                </div>
+              </div>
+            )}
 
             <div className="mt-5 rounded-xl bg-[#FAF0E4] border border-[#A44E36]/15 p-4">
               <p className="text-sm font-bold text-gray-900 mb-1">Need help with your order?</p>

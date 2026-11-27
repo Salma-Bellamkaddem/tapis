@@ -509,7 +509,7 @@ export const rugsData: Rug[] = [
     name: "Akhenif Berber",
     sku: "TAB-002",
     price: "$200",
-    isAvailable: true,
+    isAvailable: false,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/f_auto,q_auto/v1789649144/tableau2-p.png",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/f_auto,q_auto/v1789649280/tableau2-p3.jpg",
@@ -641,7 +641,7 @@ export const rugsData: Rug[] = [
     name: "Moroccan Berber Runner Rug Mouzaïk",
     sku: "MOU-004",
     price: "$130",
-    isAvailable: true,
+    isAvailable: false,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793663085/Tapis_berbe%CC%80re_marocain_ge%CC%81ome%CC%81trique_colore%CC%81.png",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793662521/photo_2026-11-02_23-31-36.jpg",
@@ -916,7 +916,7 @@ export const rugsData: Rug[] = [
     name: "Moroccan Berber Runner Rug Akhenif",
     sku: "RUN-009",
     price: "$165",
-    isAvailable: true,
+    isAvailable: false,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793744064/Gemini_Generated_Image_uh5wnjuh5wnjuh5w.jpg",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793730543/photo_2026-11-03_18-28-59.jpg",
@@ -1076,7 +1076,7 @@ export const rugsData: Rug[] = [
     name: "Moroccan Berber Runner Rug zanifi Double sides ( black & white)",
     sku: "RUN-019",
     price: "$135",
-    isAvailable: true,
+    isAvailable: false,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793789294/Gemini_Generated_Image_4kvqfy4kvqfy4kvq.jpg",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793749572/photo_2026-11-03_23-45-50.jpg",
@@ -1161,7 +1161,7 @@ export const rugsData: Rug[] = [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1792172183/1.png",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1792172193/photo_2026-10-16_17-06-53.jpg",
     ],
-    category: "Glaoui",
+    category: "akhenif",
     sizes: [
       { size: "205 × 106 cm", price: "$400" }
     ],
