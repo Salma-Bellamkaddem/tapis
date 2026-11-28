@@ -900,7 +900,7 @@ export const rugsData: Rug[] = [
     name: "Moroccan Berber Runner Rug Akhenif",
     sku: "RUN-008",
     price: "$180",
-    isAvailable: true,
+    isAvailable: false ,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793743879/Gemini_Generated_Image_ygyh04ygyh04ygyh.jpg",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793730290/photo_2026-11-03_18-20-03.jpg",
@@ -948,7 +948,7 @@ export const rugsData: Rug[] = [
     name: "Moroccan Berber Runner Rug Akhenif",
     sku: "RUN-011",
     price: "$185",
-    isAvailable: true,
+    isAvailable: false,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793745131/Gemini_Generated_Image_ezkd6eezkd6eezkd.jpg",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793731125/photo_2026-11-03_18-39-03.jpg",
@@ -964,7 +964,7 @@ export const rugsData: Rug[] = [
     name: "Moroccan Berber Runner Rug Picasso",
     sku: "RUN-012",
     price: "$150",
-    isAvailable: true,
+    isAvailable: false,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793745273/Gemini_Generated_Image_wvjdkdwvjdkdwvjd.jpg",
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793742861/photo_2026-11-03_18-44-44.jpg",
