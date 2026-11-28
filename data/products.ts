@@ -190,7 +190,7 @@ export const rugsData: Rug[] = [
     id: "akhenif-006",
     name: "Akhenif Berber Carpet",
     sku: "AKH-006",
-    price: "$65",
+    price: "$200",
     isAvailable: true,
     images: [
       "https://res.cloudinary.com/ln4u8wnx/image/upload/v1793657425/Gemini_Generated_Image_zc2sguzc2sguzc2s.jpg",
@@ -1152,8 +1152,8 @@ export const rugsData: Rug[] = [
     description: "Handmade Glaoui Berber rug from Taznakht, Siroua Mountains, Morocco."
   },
   {
-    id: "glaoui-royal-masterpiece-616",
-    name: "Glaoui Masterpiece Carpet",
+    id: "akhenif-royal-masterpiece-616",
+    name: "akhenif Masterpiece Carpet",
     sku: "GLA-ROYAL-616",
     price: "$400",
     isAvailable: true,
